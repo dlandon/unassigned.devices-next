@@ -3,13 +3,13 @@
 <!ENTITY name		"unassigned.devices-next">
 <!ENTITY plugin		"unassigned.devices">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.11.09">
+<!ENTITY version	"2026.11.28">
 <!ENTITY launch		"Main/UnassignedDevices">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions/">
-<!ENTITY MD5		"a6a214624b825474159e8485a3e3c7e9">
+<!ENTITY MD5		"52a5df246f34991d1f89f20d254b303d">
 ]>
 
 <PLUGIN name="&plugin;"
@@ -24,6 +24,23 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Use defaults quietly when the runtime configuration cannot be read. Block saves after a failed parse to protect the existing configuration.
+- Fix: Hold the INI lock across the read, edit, and save for UD disk, remote share, and ISO settings. Report save failures and keep device scripts when configuration removal fails.
+- Fix: Initialize the encryption key and IV in one save. Preserve the stored disk password if encryption fails, and keep plaintext passwords and temporary settings fields out of the flash copy.
+- Fix: Correct assigned-disk detection. Block formatting and partition removal when Unraid's disk list cannot be read, and reject unsupported filesystems before modifying the partition table.
+- Fix: Check disk label command results before saving a new mount point. Check the sanitized name for duplicates and close the LUKS mapper after a failed mount.
+- Fix: Parse mount-table entries correctly when device paths or mount points contain commas or escaped characters.
+- Fix: Lock NFS export updates and remove only entries for the exact mount point from both exports files. Report read, write, and reload failures.
+- Fix: Prevent overlapping workers from consuming the same hotplug request. Handle stale markers and report synchronous wait or queue failures.
+- Fix: Refresh Btrfs pool membership on a cache miss and prevent spin-status cleanup from overwriting concurrent disk updates.
+- Fix: Preserve existing cache files when JSON encoding or a temporary file write fails.
+- Fix: Use the configured display default when the free-space display setting is missing, and handle an unset Time Machine size limit without a warning.
+- Fix: Remove unused helpers, variables, and redundant assignments.
+- Fix: Skip NFS exports for CIFS mounts to avoid exportfs reload errors while keeping SMB sharing available.
+- Fix: Long time issue: Remote CIFS shares cannot be shared with NFS as that does not work.
+- Fix: Export read-only mounts as read-only SMB shares so Windows reports an access error when a delete is attempted. Enable Recycle Bin only for writable local mounts.
+
+###2026.11.09
 - Fix: Stop installation and report bundle extraction failures.
 - Fix: Prevent removal while preclear sessions are active or devices cannot be unmounted.
 - Fix: Clear stale reboot-required status after successful mountpoint setup.

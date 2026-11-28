@@ -4,6 +4,29 @@ The **Next** series continues development of the plugins by the original author 
 
 Development of the plugins will continue with ongoing maintenance, reliability improvements, and enhancements.
 
+## Unassigned Devices - Next / Unassigned Devices Preclear - Next
+
+## 2026.11.28
+
+## Unassigned Devices - Next
+
+### Fixes and Improvements
+
+- Use defaults quietly when the runtime configuration cannot be read, and block saves after a failed parse to protect the existing configuration.
+- Hold the INI lock throughout configuration updates for disks, remote shares, and ISOs. Report save failures and retain device scripts if configuration removal fails.
+- Save the encryption key and IV together. Preserve the stored disk password if encryption fails, and keep plaintext passwords and temporary settings out of the flash copy.
+- Correct assigned-disk detection. Block formatting and partition removal if Unraid’s disk list cannot be read, and reject unsupported filesystems before modifying the partition table.
+- Verify disk label changes before saving a new mount point, check the sanitized name for duplicates, and close the LUKS mapper if mounting fails.
+- Parse mount-table entries correctly when device paths or mount points contain commas or escaped characters.
+- Lock NFS export updates, remove only exact mount-point matches from both exports files, and report read, write, and reload failures.
+- Fix a longstanding issue where remote CIFS mounts were exported over NFS, causing export reload errors. SMB sharing remains available.
+- Export read-only mounts as read-only SMB shares so Windows reports an access error on attempted deletion. Enable the Recycle Bin only for writable local mounts.
+- Prevent overlapping hotplug workers from processing the same request. Handle stale request markers and report queue and wait failures.
+- Refresh Btrfs pool membership on a cache miss and prevent spin-status cleanup from overwriting concurrent disk updates.
+- Preserve existing cache files if JSON encoding or a temporary file write fails.
+- Use the configured default when the free-space display setting is missing, and handle an unset Time Machine size limit without a warning.
+- Remove unused helpers, variables, and redundant assignments.
+
 ## Unassigned Devices Preclear - Next
 
 ## 2026.11.24
