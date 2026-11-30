@@ -9,7 +9,7 @@ Included Plugins
 This plugin suite provides advanced disk management, remote mount handling, formatting utilities, and preclear capabilities for Unraid systems.
 
 ## Support ongoing maintenance
-If you rely on these plugins, a voluntary donation helps fund the time I spend investigating bug reports, testing fixes, and keeping the plugin compatible with new Unraid releases.
+If you rely on these plugins, a voluntary donation helps fund the time I spend investigating bug reports, testing fixes, and keeping the plugins compatible with new Unraid releases.
 
 [**Donate via PayPal**](https://www.paypal.com/us/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=EJGPC7B5CS66E)
 
