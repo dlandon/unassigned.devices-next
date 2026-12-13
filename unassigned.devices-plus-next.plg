@@ -3,7 +3,7 @@
 <!ENTITY name		"unassigned.devices-plus-next">
 <!ENTITY plugin		"unassigned.devices-plus">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.11.01">
+<!ENTITY version	"2026.12.13">
 <!ENTITY launch		"Main/UnassignedDevices">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/unassigned.devices-next/master">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
@@ -23,6 +23,9 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Update exfatprogs.
+
+### 2026.11.01
 - Fix: Update exfatprogs, libbsd, libmd, and parted packages.
 - Fix: Correct the legacy plugin conflict message.
 - Fix: Report missing exFAT utilities and continue linking the remaining available tools.
@@ -98,11 +101,11 @@ parted-3.8-x86_64-1.txz
 </FILE>
 
 <!--
-exfatprogs-1.4.3-x86_64-2.txz
+exfatprogs-1.4.5-x86_64-1.txz
 -->
-<FILE Min="7.2.0" Name="&packages;/exfatprogs-1.4.3-x86_64-2.txz" Run="upgradepkg --install-new">
-<URL>"&gitURL;/packages/exfatprogs-1.4.3-x86_64-2.txz"</URL>
-<MD5>9559ee4ade9201470b1c3580ca8e18bd</MD5>
+<FILE Min="7.2.0" Name="&packages;/exfatprogs-1.4.5-x86_64-1.txz" Run="upgradepkg --install-new">
+<URL>"&gitURL;/packages/exfatprogs-1.4.5-x86_64-1.txz"</URL>
+<MD5>58bfe4f2002eb6ae30d56bcb5dd0a394</MD5>
 </FILE>
 
 <!--

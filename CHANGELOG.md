@@ -4,6 +4,24 @@ The **Next** series continues development of the plugins by the original author 
 
 Development of the plugins will continue with ongoing maintenance, reliability improvements, and enhancements.
 
+## Unassigned Devices - Next / Unassigned Devices Plus - Next
+
+## 2026.12.13
+
+## Unassigned Devices - Next
+
+### Fixes and Improvements
+
+- Skip NFS exports for NFS, CIFS, and exFAT mounts. Log the mount path and filesystem type when an export is skipped.
+- Prevent duplicate NFS exports and remove stale UD export entries.
+- Log exportfs reload diagnostics to simplify troubleshooting NFS export failures.
+
+## Unassigned Devices Plus - Next
+
+### Fixes and Improvements
+
+- Update exfatprogs.
+
 ## Unassigned Devices - Next / Unassigned Devices Preclear - Next
 
 ## 2026.11.28
