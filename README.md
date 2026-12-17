@@ -39,10 +39,6 @@ LAN interruptions, DNS delays, VPN changes, router restarts, WAN latency, NAT ti
 
 **It cannot prevent disconnects caused by network instability or remote endpoint failures.**
 
-## About This Project
-
-The Next series of this plugin is actively maintained by the original author and continues development of the project with ongoing fixes, improvements, and enhancements.
-
 ## Installing Unassigned Devices - Next
 
 Enter one of the URLs below in the **Enter URL** field on the Unraid Plugins page.
