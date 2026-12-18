@@ -4,6 +4,75 @@ The **Next** series continues development of the plugins by the original author 
 
 Development of the plugins will continue with ongoing maintenance, reliability improvements, and enhancements.
 
+## Unassigned Devices / Unassigned Devices Preclear
+
+## 2026.12.18
+
+## Unassigned Devices
+
+### Disk Management and Data Protection
+
+- Prevent disconnected array and pool disks from being treated as unassigned devices when reconnected with a different device name, reducing the risk of accidental data loss.
+- Validate disk eligibility, check command results, and verify UUID changes.
+- Verify that encrypted disks can be unlocked and the filesystem UUID successfully changed before updating the LUKS UUID.
+- Correct disk password selection when multiple encrypted devices are available.
+- Display the password prompt when formatting encrypted NTFS disks.
+- Correct ZFS pool upgrade detection, exclude features requiring manual activation, and verify upgrade results.
+- Prevent upgrading ZFS pools that are unavailable, read-only, or subject to compatibility restrictions.
+
+### SMB and NFS
+
+- Preserve private NFS export rules when switching to Public or disabling NFS exports.
+- Refresh cached remote NFS exports to remove obsolete paths, enforce case-sensitive matching, and prevent concurrent cache update conflicts.
+- Require SMB encryption when enabled and prevent fallback to an unencrypted connection.
+- Correct SMB security, user access, and Time Machine setting dependencies.
+- Correct the SMB 1.0 mount warning.
+- Correct the SMB case sensitivity setting label to accurately reflect Samba filename handling.
+- Validate CIFS UID and GID settings and enforce the supported range of 1 through 65535.
+
+### User Interface and Documentation
+
+- Standardize Settings controls and disable unavailable options, empty device dropdowns, and their associated action buttons.
+- Enable the Set Password button only when the disk password has changed.
+- Prevent Remote Tests from running with invalid selections or overlapping tests.
+- Update Help text throughout Unassigned Devices for clarity, consistency, and accuracy.
+- Update Troubleshooting guidance and command-line documentation, including recommendations for device scripts and disk aliases.
+
+## Unassigned Devices Preclear
+
+### Disk Identification and Data Protection
+
+- Prevent preclear from starting on a replacement disk when device assignments change after opening the Preclear dialog.
+- Prevent stale disk information and SMART settings after hot-plugging disks, including devices with duplicate short serial numbers.
+- Prevent incorrect session selection when disks have duplicate short serial numbers.
+- Retry failed disk signature probes once and log detailed failure diagnostics.
+- Recheck disk eligibility after a preclear session finishes.
+- Recognize hashed preclear session names during disk discovery.
+
+### Session Management
+
+- Prevent failed preclear starts from leaving an incorrect starting status or overwriting an active session.
+- Detect missing resume files and `tmux` startup failures and continue processing remaining selected disks.
+- Correct an error when stopping a paused preclear session.
+- Correctly report failed resume operations and refresh disk status after each resume attempt.
+- Restrict pause and resume operations to active preclear sessions and prevent stale session directories from being processed.
+- Verify pause and resume operations, log failures, and accurately report operation results.
+- Improve Fix Preclear recovery while preserving saved sessions, reports, settings, and logs.
+
+### Queue Management
+
+- Prevent the queue manager from exiting when all preclear sessions are paused for more than 60 seconds, preserving queue limits when sessions resume.
+- Correct the queue configuration path so queue limit changes take effect while preclear sessions are running.
+- Improve queue manager startup, shutdown, stale PID handling, and error reporting.
+- Validate queue limits and verify that the queue manager applies the requested setting.
+
+### User Interface and Documentation
+
+- Correct opening the Preclear dialog for a specified disk.
+- Improve toolbar organization and clarify the Start Preclear on Multiple Disks operation.
+- Disable the Start button when no disks are selected for multiple-disk preclear.
+- Refactor Help text and dialog descriptions to clarify disk operations, data loss warnings, verification options, queue management, session controls, and troubleshooting.
+
 ## Unassigned Devices - Next / Unassigned Devices Plus - Next
 
 ## 2026.12.13

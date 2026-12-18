@@ -3,14 +3,14 @@
 <!ENTITY name		"unassigned.devices.preclear-next">
 <!ENTITY plugin		"unassigned.devices.preclear">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.11.24">
+<!ENTITY version	"2026.12.18">
 <!ENTITY launch		"Tools/Preclear">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/unassigned.devices-next/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/unassigned.devices-next/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/unassigned.devices-next/discussions/">
 <!ENTITY packages	"/boot/config/plugins/&plugin;/packages">
-<!ENTITY MD5		"2e1bc806603c1e08918cc6ac613f69c4">
+<!ENTITY MD5		"213fbd7d15f4ade73bc6dff8e9302b82">
 ]>
 <PLUGIN name="&plugin;"
 		author="&author;"
@@ -24,6 +24,29 @@
 <CHANGES>
 ###&name;
 ###&version;
+- Fix: Prevent failed preclear starts from leaving an incorrect starting status or overwriting an active session.
+- Fix: Detect missing resume files and tmux startup failures, and continue processing remaining selected disks.
+- Fix: Prevent preclear from starting on a replacement disk when device assignments change after opening the preclear dialog.
+- Fix: Prevent stale disk information and SMART settings after hot-plugging disks, including devices with duplicate short serial numbers.
+- Fix: Prevent incorrect session selection when disks have duplicate short serial numbers.
+- Fix: Correct an error when stopping a paused preclear session.
+- Fix: Correctly report failed resume operations and refresh disk status after each resume attempt.
+- Fix: Prevent the queue manager from exiting when all preclear sessions are paused for more than 60 seconds, causing queue limits to be lost on resume.
+- Fix: Restrict pause and resume operations to active preclear sessions and prevent stale session directories from being processed.
+- Fix: Verify pause and resume operations, log failures, and correctly report operation results.
+- Fix: Correct the queue configuration path so changes to the queue limit take effect while preclear sessions are running.
+- Fix: Improve queue manager startup, shutdown, stale PID handling, and error reporting.
+- Fix: Improve Fix Preclear recovery while preserving saved sessions, reports, settings and logs.
+- Fix: Retry failed disk signature probes once and log detailed failure diagnostics.
+- Fix: Recheck disk eligibility after a preclear session finishes.
+- Fix: Recognize hashed preclear session names during disk discovery.
+- Fix: Correct opening the Preclear dialog for a specified disk.
+- Update: Refactor Preclear help and dialog descriptions to clarify disk operations, data loss warnings, verification options, queue management, session controls, and troubleshooting.
+- Add: Validate queue limits and verify that the queue manager applies the requested setting.
+- Add: Improve toolbar organization and clarify the Start Preclear on Multiple Disks operation.
+- Add: Disable the Start button when no disks are selected for multiple-disk preclear.
+
+###2026.11.24
 - Fix: Refresh disk discovery when the Preclear page opens. Routine footer status updates use cached disk information.
 - Fix: Improve contrast for status text and action icons in the Preclear footer tooltip in light and dark themes.
 - Fix: Revise the Preclear help to match the current Enhanced operation menu.

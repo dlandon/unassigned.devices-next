@@ -3,13 +3,13 @@
 <!ENTITY name		"unassigned.devices-next">
 <!ENTITY plugin		"unassigned.devices">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.12.13">
+<!ENTITY version	"2026.12.18">
 <!ENTITY launch		"Main/UnassignedDevices">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions/">
-<!ENTITY MD5		"74b67063ea58b20b96bc7e2efa99a3d8">
+<!ENTITY MD5		"e33aa93e7b32c7fe05d432b646a7120c">
 ]>
 
 <PLUGIN name="&plugin;"
@@ -24,6 +24,27 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Improve disk UUID changes by validating device eligibility, checking command results, and verifying UUID changes.
+- Fix: Verify encrypted disks can be unlocked and the filesystem UUID successfully changed before updating the LUKS UUID.
+- Fix: Correct disk password selection when multiple encrypted devices are available.
+- Fix: Display the password prompt when formatting encrypted NTFS disks.
+- Fix: Preserve private NFS export rules when switching to Public or disabling NFS exports.
+- Fix: Correct SMB security, user access, and Time Machine setting dependencies.
+- Fix: Correct ZFS pool upgrade detection, exclude features requiring manual activation, and verify upgrade results.
+- Fix: Prevent upgrading ZFS pools that are unavailable, read-only, or have compatibility restrictions.
+- Fix: Refresh cached remote NFS exports to remove obsolete paths, enforce case-sensitive matching, and prevent concurrent cache update conflicts.
+- Fix: Require SMB encryption when enabled and prevent fallback to an unencrypted connection.
+- Fix: Correct the SMB 1.0 mount warning.
+- Fix: Correct the SMB case sensitivity setting label to accurately reflect Samba filename handling.
+- Fix: Validate CIFS UID and GID settings and enforce the supported range of 1 through 65535.
+- Fix: Prevent Remote Tests from running with invalid selections or overlapping tests.
+- Fix: Prevent disconnected array and pool disks from being treated as unassigned devices when reconnected with a different device name.
+- Improve: Standardize Settings controls and disable unavailable options, empty device dropdowns, and their associated action buttons.
+- Improve: Enable the Set Password button only when the disk password has changed.
+- Improve: Update Help text throughout Unassigned Devices for clarity, consistency, and accuracy.
+- Improve: Update Troubleshooting guidance and command-line documentation, including recommendations for device scripts and disk aliases.
+
+###2026.12.13
 - Fix: Skip NFS exports for NFS, CIFS, and exFAT mounts and log the mount path and filesystem type when an export is skipped.
 - Fix: Prevent duplicate NFS exports, clean up stale UD export entries, and log exportfs reload diagnostics.
 
