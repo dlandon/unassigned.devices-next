@@ -6,6 +6,34 @@ Development of the plugins will continue with ongoing maintenance, reliability i
 
 ## Unassigned Devices / Unassigned Devices Preclear
 
+## 2026.12.29
+
+## Unassigned Devices
+
+- Restore settings compatibility with Unraid 7.4.2.
+- Improve remote share automount handling during array startup and shutdown.
+- Improve ZFS pool and dataset management, including duplicate pool name prevention.
+- Improve ZFS read-only and compression property handling.
+- Improve disk formatting reliability, safety, and filesystem-specific settings management.
+- Improve encrypted disk handling and prevent device naming conflicts.
+- Improve local disk mounting reliability, timeout handling, and error reporting.
+- Improve settings validation, configuration handling, and user interface consistency.
+- Improve diagnostics reliability, privacy protection, and troubleshooting documentation.
+- Add a Default compression option for ZFS and Btrfs filesystems.
+- Add support for using server inode numbers on SMB remote shares while preserving existing behavior by default.
+
+## Unassigned Devices Preclear
+
+- Improve disk clearing and stress testing reliability.
+- Correct SMART monitoring and preclear report generation.
+- Restore average speed reporting.
+- Improve failure detection and completion notifications.
+- Correct checksum handling.
+- Improve script reliability and maintainability.
+- Update preclear_disk.sh to version 2.0.06.
+
+## Unassigned Devices / Unassigned Devices Preclear
+
 ## 2026.12.18
 
 ## Unassigned Devices

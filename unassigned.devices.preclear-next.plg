@@ -3,14 +3,14 @@
 <!ENTITY name		"unassigned.devices.preclear-next">
 <!ENTITY plugin		"unassigned.devices.preclear">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.12.18">
+<!ENTITY version	"2026.12.29">
 <!ENTITY launch		"Tools/Preclear">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/unassigned.devices-next/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/unassigned.devices-next/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/unassigned.devices-next/discussions/">
 <!ENTITY packages	"/boot/config/plugins/&plugin;/packages">
-<!ENTITY MD5		"213fbd7d15f4ade73bc6dff8e9302b82">
+<!ENTITY MD5		"6e2edcb7d4ac8690268f7e93b2b79318">
 ]>
 <PLUGIN name="&plugin;"
 		author="&author;"
@@ -24,6 +24,15 @@
 <CHANGES>
 ###&name;
 ###&version;
+- Fix: Improve reliability of disk clearing and stress testing.
+- Fix: Correct SMART monitoring and preclear report generation.
+- Fix: Restore average speed reporting.
+- Fix: Correct preclear failure detection and completion notifications.
+- Fix: Correct checksum handling.
+- Improve: Script reliability and maintainability.
+- Change: Update preclear_disk.sh to version 2.0.06.
+
+###2026.12.18
 - Fix: Prevent failed preclear starts from leaving an incorrect starting status or overwriting an active session.
 - Fix: Detect missing resume files and tmux startup failures, and continue processing remaining selected disks.
 - Fix: Prevent preclear from starting on a replacement disk when device assignments change after opening the preclear dialog.

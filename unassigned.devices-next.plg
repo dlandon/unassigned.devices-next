@@ -3,13 +3,13 @@
 <!ENTITY name		"unassigned.devices-next">
 <!ENTITY plugin		"unassigned.devices">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.12.18">
+<!ENTITY version	"2026.12.29">
 <!ENTITY launch		"Main/UnassignedDevices">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions/">
-<!ENTITY MD5		"e33aa93e7b32c7fe05d432b646a7120c">
+<!ENTITY MD5		"dc2455875020b4d7036af9e4912450a9">
 ]>
 
 <PLUGIN name="&plugin;"
@@ -24,6 +24,31 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Improve remote share automount handling during array startup and shutdown.
+- Fix: Preserve ZFS read-only and compression properties during mount and unmount.
+- Fix: Prevent changing the Read Only setting on mounted devices and remote shares.
+- Fix: Correct SMB and NFS settings availability.
+- Fix: Restore settings functionality with Unraid 7.4.2.
+- Fix: Prevent invalid and duplicate ZFS pool names when formatting, renaming, and mounting disks.
+- Fix: Improve ZFS pool and dataset mounting and unmounting.
+- Fix: Improve handling of encrypted disks and prevent device naming conflicts.
+- Fix: Preserve spaces in mount point names for non-ZFS filesystems.
+- Fix: Reset filesystem-specific settings when formatting disks.
+- Fix: Set the default mount point to the pool name when formatting ZFS disks.
+- Fix: Improve reliability and error reporting when mounting local disks.
+- Improve: Disk formatting reliability and safety.
+- Improve: Settings validation and configuration handling.
+- Improve: Device Settings refresh behavior.
+- Improve: ZFS command timeout handling.
+- Improve: Consistency of settings messages and warnings.
+- Improve: Diagnostics reliability, privacy, and error handling.
+- Improve: Compression settings and Help.
+- Improve: Error reporting and eliminate redundant log messages.
+- Add: Diagnostics privacy notice on the Troubleshooting tab.
+- Add: Default compression option for ZFS and Btrfs filesystems.
+- Add: Option to use server inode numbers when mounting SMB remote shares, preserving existing behavior by default.
+
+###2026.12.18
 - Fix: Improve disk UUID changes by validating device eligibility, checking command results, and verifying UUID changes.
 - Fix: Verify encrypted disks can be unlocked and the filesystem UUID successfully changed before updating the LUKS UUID.
 - Fix: Correct disk password selection when multiple encrypted devices are available.
